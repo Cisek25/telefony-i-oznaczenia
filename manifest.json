@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Telefony i oznaczenia dla IdoBooking",
+  "short_name": "Telefony i oznaczenia",
+  "version": "1.4.0",
+  "description": "Telefony gości z Booking.com w rezerwacjach, plan dnia na liście rezerwacji (wymiany, najbliższy przyjazd, karty meldunkowe), wymiany na wydruku list i ciemniejsze kolory kalendarza.",
+  "author": "Damian Cisowski",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://admin.booking.com/*",
+    "https://account.booking.com/*",
+    "https://visitbaltic.netlify.app/*",
+    "https://raw.githubusercontent.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.idobooking.com/panel/*"
+      ],
+      "js": [
+        "compat.js",
+        "mapy-obiektow.js",
+        "core.js",
+        "oznaczenia-plan.js",
+        "oznaczenia-logika.js",
+        "oznaczenia.js",
+        "oznaczenia-wydruk.js",
+        "oznaczenia-kolory.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://admin.booking.com/*",
+        "https://account.booking.com/*"
+      ],
+      "js": [
+        "compat.js",
+        "core.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Telefony i oznaczenia",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

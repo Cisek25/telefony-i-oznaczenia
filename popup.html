@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Telefony i oznaczenia</title>
+<style>
+  body { width: 340px; margin: 0; padding: 14px 16px; font: 13px/1.45 system-ui, sans-serif; color: #1f2937; }
+  h1 { font-size: 15px; margin: 0 0 8px; color: #003580; }
+  ol { padding-left: 18px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  .muted { color: #6b7280; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h1>Telefony i oznaczenia</h1>
+  <p><b>Plan dnia</b> - na liście rezerwacji (Rezerwacje → Listy rezerwacji) nad tabelą: wymiany wybranego dnia (wyjazd i przyjazd w tym samym lokalu), najbliższy przyjazd i karty meldunkowe; w wierszach znaczniki „WYMIANA” i „NAJBLIŻSZY PRZYJAZD”.</p>
+  <p><b>Drukowanie list</b> - przy ID wymiany czerwony wykrzyknik (też na wydruku); nad tabelą przycisk „Drukuj czarno-białe”.</p>
+  <p><b>Kalendarz</b> - ciemniejsze kolory kafelków (przycisk „Kolory” w lewym dolnym rogu: wyłącznik i własny kolor dla każdego statusu).</p>
+  <p><b>Telefony gości z Booking.com:</b></p>
+  <ol>
+    <li>Zaloguj się do panelu IdoBooking i do Extranetu Booking.com w tej przeglądarce.</li>
+    <li>Otwórz dowolną stronę panelu IdoBooking.</li>
+    <li>Kliknij przycisk <b>„Telefony z Booking.com”</b> w prawym dolnym rogu.</li>
+    <li>Włącz <b>„Uzupełniaj telefony automatycznie”</b> - nowe rezerwacje z Booking.com dostaną numer same.</li>
+    <li>Gdy SMS z systemu nie wyszedł, kliknij <b>„Wyślij ponownie”</b>.</li>
+  </ol>
+  <p class="muted">Filtry, wybór rezerwacji i tryby pracy: przełącznik <b>„Zaawansowany”</b> w nagłówku narzędzia.</p>
+  <p class="muted">Rozszerzenie działa tylko w Twojej przeglądarce, na Twoich sesjach. Numery trafiają wyłącznie
+    z Extranetu do Twojego panelu i nie są nigdzie wysyłane ani przechowywane po zapisie.</p>
+  <p class="muted">Autor: Damian Cisowski · wersja <span id="v"></span></p>
+  <style>.upd{margin:10px 0;padding:8px 10px;border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb}.upd.new{border-color:#fda29b;background:#fff6f5}.upd ol{margin:6px 0}.upd button{margin-top:6px;border:1px solid #d0d5dd;background:#fff;border-radius:6px;padding:3px 9px;cursor:pointer}</style>
+  <div id="upd" class="upd"></div>
+  <script src="popup.js"></script>
+  <script src="aktualizacja.js"></script>
+</body>
+</html>
