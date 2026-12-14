@@ -27,3 +27,10 @@ Same: Tampermonkey sprawdza nową wersję w tym repozytorium. Od razu: ikona Tam
 „Sprawdź aktualizacje skryptów użytkownika” albo ponownie link z punktu 4.
 
 Stare rozszerzenie Chrome (ZIP, do 1.4.x) nie jest już rozwijane.
+
+## Wersja tylko z telefonami
+
+[telefony-booking.user.js](https://raw.githubusercontent.com/Cisek25/telefony-i-oznaczenia/main/telefony-booking.user.js)
+(od 2.7.0) - sama słuchawka z telefonami gości z Booking.com i Dziennik, bez planu dnia, list i kolorów.
+Instalacja jak wyżej; w punkcie 3 usuń stare rozszerzenie „Telefony gości z Booking.com” (ZIP, do 2.6.0).
+Nie instaluj obu skryptów naraz.
