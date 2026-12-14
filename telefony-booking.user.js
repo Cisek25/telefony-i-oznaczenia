@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Telefony gości z Booking.com dla IdoBooking
 // @namespace    https://github.com/Cisek25/telefony-i-oznaczenia
-// @version      2.7.0
+// @version      2.7.1
 // @description  Uzupełnia telefony gości w rezerwacjach z Booking.com w panelu IdoBooking. Dziennik diagnostyczny (Dziennik / menu Tampermonkey).
 // @author       Damian Cisowski
 // @match        https://*.idobooking.com/panel/*
@@ -29,7 +29,7 @@
 // ---- vb-dziennik.js ----
 // Dziennik diagnostyczny „Telefony z Booking.com” (od 1.5.0).
 // Każdy krok i każdy błąd z godziną, wspólny dla karty panelu IdoBooking i karty Extranetu Booking.com
-// (pamięć Tampermonkey). Okno „Dziennik” - podgląd, Kopiuj raport, Pobierz plik, Wyczyść, tryb szczegółowy.
+// (pamięć Tampermonkey). Małe okno „Dziennik” (przycisk w oknie słuchawki, menu Tampermonkey, Alt+Shift+L) - ostatnie wpisy, Kopiuj raport, Plik, Wyczyść, tryb szczegółowy.
 // RODO: do dziennika nie trafiają imiona, nazwiska, telefony ani e-maile. Każdy wpis przechodzi przez maskę,
 // która zamienia numery telefonów i adresy e-mail na [numer] / [e-mail] - także gdyby trafiły tu przez pomyłkę.
 var VBLog = (function () {
@@ -60,14 +60,13 @@ var VBLog = (function () {
     l.push({ t: stamp(), w: where, m: String(mod || ''), l: lvl, s: mask(text).slice(0, 900) });
     if (l.length > MAX) l = l.slice(-MAX);
     gmSet(KEY, l);
-    if (lvl === 'error') refreshPill();
   }
   function error(mod, e) {
     var msg = e && e.message ? e.message : String(e);
     var where1 = e && e.stack ? String(e.stack).split('\n').slice(1, 3).map(function (x) { return x.trim().replace(/\(?(https?|chrome-extension|userscript)[^)]*\/([^/)]+)\)?/g, '$2'); }).join(' < ') : '';
     add(mod, 'BŁĄD: ' + msg + (where1 ? ' [' + where1 + ']' : ''), 'error');
   }
-  function clear() { gmSet(KEY, []); refreshPill(); }
+  function clear() { gmSet(KEY, []); }
 
   // ---------------------------------------------------------------- raport
   var extraInfo = [];
@@ -86,34 +85,36 @@ var VBLog = (function () {
   }
 
   // ---------------------------------------------------------------- okno
-  var host = null, pill = null;
+  var host = null;
   function show() {
     if (host) { host.remove(); host = null; }
     host = document.createElement('div');
     host.style.cssText = 'position:fixed;inset:0;z-index:2147483646';
     var sh = host.attachShadow({ mode: 'open' });
     sh.innerHTML = '<style>'
-      + '.bg{position:fixed;inset:0;background:rgba(15,23,42,.45)}'
-      + '.w{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,94vw);height:min(720px,90vh);background:#fff;border-radius:12px;'
-      + 'box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:#1f2937}'
-      + '.h{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #e5e7eb;flex-wrap:wrap}'
-      + '.h b{font-size:16px;color:#0d4f4c;margin-right:auto}'
-      + 'button{font:inherit;border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;padding:7px 12px;cursor:pointer;min-height:36px}'
+      + '.bg{position:fixed;inset:0;background:rgba(15,23,42,.25)}'
+      + '.w{position:fixed;right:24px;bottom:24px;width:min(520px,calc(100vw - 32px));height:min(380px,70vh);background:#fff;border-radius:10px;'
+      + 'box-shadow:0 12px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;font:12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;color:#1f2937}'
+      + '.h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e5e7eb;flex-wrap:wrap}'
+      + '.h b{font-size:13px;color:#0d4f4c;margin-right:auto}'
+      + 'button{font:inherit;border:1px solid #cbd5e1;background:#f8fafc;border-radius:6px;padding:4px 9px;cursor:pointer;min-height:28px}'
       + 'button.p{background:#0d4f4c;border-color:#0d4f4c;color:#fff}button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}'
-      + 'label{display:flex;align-items:center;gap:6px;font-size:13px}'
-      + 'pre{flex:1;margin:0;overflow:auto;padding:12px 16px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;background:#f8fafc}'
-      + '.f{padding:8px 16px;border-top:1px solid #e5e7eb;font-size:12px;color:#475569}'
+      + 'label{display:flex;align-items:center;gap:4px;font-size:11px;color:#475569}'
+      + 'pre{flex:1;margin:0;overflow:auto;padding:8px 10px;font:11px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;background:#f8fafc}'
+      + '.f{padding:6px 10px;border-top:1px solid #e5e7eb;font-size:11px;color:#475569}'
       + '.e{color:#b91c1c}.wn{color:#92400e}'
       + '</style><div class="bg"></div><div class="w" role="dialog" aria-label="Dziennik wtyczki">'
-      + '<div class="h"><b>Dziennik - Telefony z Booking.com</b>'
-      + '<label><input type="checkbox" id="d"> szczegółowe logi</label>'
-      + '<button class="p" id="c">Kopiuj raport</button><button id="s">Pobierz plik</button><button id="x">Wyczyść</button><button id="z">Zamknij</button></div>'
-      + '<pre id="o"></pre><div class="f" id="f">Raport nie zawiera imion, nazwisk, telefonów ani e-maili gości. Aby przesłać: „Kopiuj raport” i wklej w e-mail.</div></div>';
+      + '<div class="h"><b>Dziennik</b>'
+      + '<label title="Zapisuje też każde zapytanie do panelu"><input type="checkbox" id="d"> szczegóły</label>'
+      + '<button class="p" id="c">Kopiuj raport</button><button id="s" title="Zapisz raport jako plik .txt">Plik</button><button id="x">Wyczyść</button><button id="z" aria-label="Zamknij">×</button></div>'
+      + '<pre id="o"></pre><div class="f" id="f">Bez danych gości. Przy zgłoszeniu: „Kopiuj raport” i wklej w e-mail.</div></div>';
     var $ = function (id) { return sh.getElementById(id); };
     function paint() {
-      var txt = report(), o = $('o');
+      // W oknie tylko ostatnie wpisy; „Kopiuj raport” i „Plik” dają pełny raport.
+      var lines = report().split('\n'), o = $('o'), MAX = 40;
+      if (lines.length > MAX) lines = ['… starsze wpisy są w pełnym raporcie („Kopiuj raport”)'].concat(lines.slice(-MAX));
       o.textContent = '';
-      txt.split('\n').forEach(function (line) {
+      lines.forEach(function (line) {
         var sp = document.createElement('div');
         sp.textContent = line;
         if (/ERROR: |BŁĄD/.test(line)) sp.className = 'e'; else if (/WARN: /.test(line)) sp.className = 'wn';
@@ -147,8 +148,7 @@ var VBLog = (function () {
     $('c').focus();
   }
 
-  // Mały przycisk „Dziennik” w lewym dolnym rogu panelu (nad przyciskiem „Kolory” kalendarza). Czerwona kropka =
-  // błąd w ostatnich 24 h.
+  // Błąd w ostatnich 24 h = czerwona kropka przy małym przycisku „Dziennik” w oknie słuchawki (core.js).
   function recentError() {
     var l = list(), lim = Date.now() - 864e5;
     for (var i = l.length - 1; i >= 0; i--) {
@@ -158,30 +158,11 @@ var VBLog = (function () {
     }
     return false;
   }
-  function refreshPill() {
-    if (!pill) return;
-    var err = recentError();
-    pill.title = err ? 'Wtyczka zapisała błąd - kliknij, aby zobaczyć dziennik' : 'Dziennik wtyczki Telefony z Booking.com';
-    pill.querySelector('i').style.display = err ? 'inline-block' : 'none';
-  }
-  function mountPill() {
-    if (pill || !document.body || !/\.idobooking\.com$/.test(location.hostname)) return;
-    pill = document.createElement('button');
-    pill.type = 'button';
-    pill.setAttribute('aria-label', 'Dziennik wtyczki Telefony z Booking.com');
-    pill.style.cssText = 'position:fixed;left:12px;bottom:64px;z-index:2147483000;display:flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;'
-      + 'border:1px solid #0d4f4c;border-radius:999px;background:#fff;color:#0d4f4c;font:600 12px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)';
-    pill.innerHTML = '<span>Dziennik</span><i style="display:none;width:8px;height:8px;border-radius:50%;background:#dc2626"></i>';
-    pill.addEventListener('click', show);
-    document.body.appendChild(pill);
-    refreshPill();
-  }
 
   if (typeof GM_registerMenuCommand === 'function') GM_registerMenuCommand('Pokaż dziennik (logi)', show);
   document.addEventListener('keydown', function (e) { if (e.altKey && e.shiftKey && (e.key === 'L' || e.key === 'l')) show(); });
-  if (document.body) mountPill(); else document.addEventListener('DOMContentLoaded', mountPill);
 
-  return { add: add, error: error, debug: function (m, t) { add(m, t, 'debug'); }, clear: clear, show: show, report: report, info: info, mask: mask };
+  return { hasRecentError: recentError, add: add, error: error, debug: function (m, t) { add(m, t, 'debug'); }, clear: clear, show: show, report: report, info: info, mask: mask };
 })();
 if (typeof window !== 'undefined') window.VBLog = VBLog;
 
@@ -438,7 +419,7 @@ try {
 (function () {
   'use strict';
 
-  const VERSION = '2.7.0';
+  const VERSION = (typeof VB_VERSION === 'string' && VB_VERSION !== 'dev') ? VB_VERSION : '2.7.1';
   const K = {
     found: 'bt_found',       // wynik wyszukiwania z zaznaczeniem [{rid, clientId, bookingId, hotelId, object, dateFrom, dateTo, selected}]
     filters: 'bt_filters',   // ostatnio uzyte filtry
@@ -989,6 +970,8 @@ try {
       .ver{font:11px var(--mono);padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
       .xbtn{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:9px;background:rgba(255,255,255,.08);color:#fff}
       .xbtn:hover{background:rgba(255,255,255,.18)}
+      .dzb{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border:1px solid rgba(255,255,255,.25);border-radius:6px;background:transparent;color:rgba(255,255,255,.85);font:600 11px/1 inherit;cursor:pointer}
+      .dzb:hover{background:rgba(255,255,255,.14)}.dzb i{width:7px;height:7px;border-radius:50%;background:#f87171}
       .pill{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:5px 11px 5px 9px;border-radius:999px;
         font-size:12px;font-weight:600;background:rgba(255,255,255,.1);color:#fff}
       .pill i{width:8px;height:8px;border-radius:50%;background:#94a3b8}
@@ -1363,6 +1346,7 @@ try {
             <div class="logo">${ic('phoneIn')}</div>
             <div class="ttl"><b>Telefony gości</b><span>Booking.com ${ic('chev')} IdoBooking</span></div>
             <span class="ver">v${VERSION}</span>
+            <button class="dzb" type="button" data-a="dziennik" title="${typeof VBLog === 'object' && VBLog.hasRecentError() ? 'W ostatniej dobie był błąd - kliknij, aby zobaczyć dziennik' : 'Dziennik (logi) - do wysłania przy zgłoszeniu'}">Dziennik${typeof VBLog === 'object' && VBLog.hasRecentError() ? '<i></i>' : ''}</button>
             <button class="xbtn" type="button" data-a="close" aria-label="Zamknij">${ic('x')}</button>
           </div>
           <div class="hd-row">${pill}<div class="uisw" role="group" aria-label="Tryb widoku">`
@@ -1663,6 +1647,7 @@ try {
         loadHotels().catch(() => {}).then(render);
       },
       close() { toggleOpen(false); },
+      dziennik() { if (typeof VBLog === 'object') VBLog.show(); },
       selAll() { setAllSelected(() => true); },
       selNone() { setAllSelected(() => false); },
       selTodo() {
