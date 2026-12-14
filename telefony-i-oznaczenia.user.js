@@ -44,7 +44,7 @@ var VBLog = (function () {
   function mask(s) {
     return String(s == null ? '' : s)
       .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[e-mail]')
-      .replace(/tel:[^\s"'<>)]*/gi, 'tel:[numer]')
+      .replace(/tel:[^\s"'<>)]+/gi, 'tel:[numer]')
       .replace(/\+\s?\d[\d\s\-()]{6,}\d/g, '[numer]')
       .replace(/\b\d{3}[\s-]\d{3}[\s-]\d{3}\b/g, '[numer]')
       .replace(/\b(48)?\d{9}\b/g, function (m) { return m.length === 9 || m.length === 11 ? '[numer]' : m; });
@@ -203,7 +203,7 @@ var GM_setValue = (function (orig) {
       if (k === 'bt_state' && v) {
         var p = prev.state || {};
         var parts = [];
-        if (v.running !== p.running) parts.push(v.running ? 'START przebiegu (kolejka od pozycji ' + ((v.idx || 0) + 1) + ', tryb ' + (v.mode || '?') + ', przerwa ' + v.minS + '-' + v.maxS + ' s)' : 'przebieg zatrzymany');
+        if (!!v.running !== !!p.running) parts.push(v.running ? 'START przebiegu (kolejka od pozycji ' + ((v.idx || 0) + 1) + ', tryb ' + (v.mode || '?') + ', przerwa ' + v.minS + '-' + v.maxS + ' s)' : 'przebieg zatrzymany');
         if (v.stopReason && v.stopReason !== p.stopReason) parts.push('powód zatrzymania: ' + v.stopReason);
         if (v.paused !== p.paused && v.running) parts.push(v.paused ? 'pauza' : 'wznowiono');
         if (v.waitingLogin && !p.waitingLogin) parts.push('czeka na zalogowanie do Extranetu Booking.com');

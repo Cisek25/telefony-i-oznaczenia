@@ -1,28 +1,29 @@
 # Telefony i oznaczenia dla IdoBooking
 
-Rozszerzenie Chrome do panelu IdoBooking:
+Skrypt do panelu IdoBooking (Tampermonkey):
 
-- **Telefony gości z Booking.com** w rezerwacjach (przycisk „Telefony z Booking.com” w prawym dolnym rogu panelu),
+- **Telefony gości z Booking.com** w rezerwacjach (słuchawka w prawym dolnym rogu listy rezerwacji),
 - **Plan dnia** na liście rezerwacji: wymiany (wyjazd i przyjazd w tym samym lokalu), najbliższy przyjazd, karty meldunkowe,
-- **Drukowanie list**: czerwony wykrzyknik przy ID wymiany i przycisk „Drukuj czarno-białe”,
-- **Kalendarz**: ciemniejsze kolory kafelków z wyłącznikiem i własnym kolorem dla każdego statusu (przycisk „Kolory”).
+- **Listy obsługi do druku** (Rezerwacje → Drukowanie list): wymiany, płatności, karty meldunkowe,
+- **Kalendarz**: własne kolory statusów (przycisk „Kolory”),
+- **Dziennik** (od 1.5.0): każdy krok i błąd z godziną; przycisk „Dziennik” w lewym dolnym rogu panelu
+  albo menu Tampermonkey → „Pokaż dziennik (logi)”. „Kopiuj raport” kopiuje go do wysłania e-mailem.
 
-Działa tylko w przeglądarce osoby z obsługi, na jej sesji panelu. Nie zbiera ani nie wysyła danych gości poza panel.
+Działa tylko w przeglądarce osoby z obsługi, na jej sesji panelu i Extranetu Booking.com.
+Nie wysyła danych gości nigdzie poza panel IdoBooking. Dziennik nie zawiera imion, nazwisk, telefonów ani e-maili.
 
 ## Instalacja (raz)
 
-1. Pobierz [telefony-i-oznaczenia.zip](https://github.com/Cisek25/telefony-i-oznaczenia/releases/latest/download/telefony-i-oznaczenia.zip).
-2. Rozpakuj do stałego folderu, np. `Dokumenty/telefony-i-oznaczenia` (nie zostawiaj go w Pobranych).
-3. Chrome: wpisz `chrome://extensions`, włącz **Tryb dewelopera** (prawy górny róg), kliknij **Załaduj rozpakowane** i wskaż ten folder.
+1. Zainstaluj w Chrome rozszerzenie **Tampermonkey** z Chrome Web Store.
+2. Chrome → `chrome://extensions` → Tampermonkey → **Szczegóły** → włącz **„Zezwalaj na skrypty użytkownika”**
+   (w starszym Chrome zamiast tego: **Tryb dewelopera** w prawym górnym rogu).
+3. Usuń stare rozszerzenie „Telefony i oznaczenia”, jeśli jest (inaczej telefony będą uzupełniane podwójnie).
+4. Otwórz [telefony-i-oznaczenia.user.js](https://raw.githubusercontent.com/Cisek25/telefony-i-oznaczenia/main/telefony-i-oznaczenia.user.js)
+   i kliknij **Zainstaluj**.
 
-## Aktualizacja
+## Aktualizacje
 
-Gdy jest nowa wersja, na ikonie rozszerzenia pojawia się czerwony **„!”**, a w okienku rozszerzenia link do pobrania.
+Same: Tampermonkey sprawdza nową wersję w tym repozytorium. Od razu: ikona Tampermonkey → Narzędzia →
+„Sprawdź aktualizacje skryptów użytkownika” albo ponownie link z punktu 4.
 
-1. Pobierz [telefony-i-oznaczenia.zip](https://github.com/Cisek25/telefony-i-oznaczenia/releases/latest/download/telefony-i-oznaczenia.zip).
-2. Rozpakuj do **tego samego folderu** co przy instalacji i zastąp pliki (ustawienia zostają, bo Chrome trzyma je osobno).
-3. `chrome://extensions` → przy „Telefony i oznaczenia” kliknij strzałkę **Odśwież** → przeładuj kartę panelu.
-
-Nie ładuj nowej wersji z innego folderu - Chrome potraktuje ją jak osobne rozszerzenie i ustawienia zaczną się od zera.
-
-Lista zmian: [Wydania](https://github.com/Cisek25/telefony-i-oznaczenia/releases).
+Stare rozszerzenie Chrome (ZIP, do 1.4.x) nie jest już rozwijane.
