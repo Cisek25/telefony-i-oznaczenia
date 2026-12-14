@@ -6,7 +6,7 @@ Skrypt do panelu IdoBooking (Tampermonkey):
 - **Plan dnia** na liście rezerwacji: wymiany (wyjazd i przyjazd w tym samym lokalu), najbliższy przyjazd, karty meldunkowe,
 - **Listy obsługi do druku** (Rezerwacje → Drukowanie list): wymiany, płatności, karty meldunkowe,
 - **Kalendarz**: własne kolory statusów (przycisk „Kolory”),
-- **Dziennik** (od 1.5.0): każdy krok i błąd z godziną; przycisk „Dziennik” w lewym dolnym rogu panelu
+- **Dziennik** (od 1.5.0): każdy krok i błąd z godziną; mały przycisk „Dziennik” w oknie słuchawki (lista rezerwacji)
   albo menu Tampermonkey → „Pokaż dziennik (logi)”. „Kopiuj raport” kopiuje go do wysłania e-mailem.
 
 Działa tylko w przeglądarce osoby z obsługi, na jej sesji panelu i Extranetu Booking.com.
